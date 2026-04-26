@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ <style>
+        body {
+        background-color: #977b8c; 
+        font-family: 'Arial Rounded MT Bold', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    #displayArea {
+        background: white;
+        padding: 40px;
+        border-radius: 35px;
+        box-shadow: 0 10px 25px rgba(27, 6, 6, 0.05);
+        text-align: center;
+        max-width: 800px;
+        width: 90%;
+    }
+
+    h2 { color: #5e1414; margin-top: 0; }
+
+    .counting-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .number-box {
+        background-color: #fff4d2; 
+        color: #555;
+        width: 55px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        font-weight: bold;
+        font-size: 18px;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    
+      
+    </style> 
+   <link rel="stylesheet" href="./style.css"> 
+</head>
+<body>
+   <div class="container">
+        <h1>Math Finity</h1>
+        <div id="displayArea" class="result-box">
+            Click "Run Assignment" to start.
+        </div>
+    </div>
+
+
+ <script>
+    // Activity selection prompt
+var choice = prompt("Choose an Activity:\n1) Forward Counting\n2) Backward Counting\n3) Multiplication Table\n\nEnter 1, 2, or 3:");
+
+var display = document.getElementById("displayArea");
+var resultHTML = "";
+
+if (choice === "1") {
+   
+    var start = +prompt("Enter Starting Number ");
+    var end = +prompt("Enter Ending Number");
+    
+    resultHTML += "<h2>Forward Counting</h2><p>From " + start + " to " + end + "</p>";
+    for (var i = start; i <= end; i++) {
+        resultHTML += i + " ";
+    }
+
+} else if (choice === "2") {
+    
+    var start = +prompt("Enter Starting Number");
+    var end = +prompt("Enter Ending number");
+    
+    resultHTML += "<h2>Backward Counting</h2><p>From " + start + " to " + end + "</p>";
+    for (var i = start; i >= end; i--) {
+        resultHTML += i + " ";
+    }
+
+} else if (choice === "3") {
+   
+    var tableNum = +prompt("Enter Table number");
+    var tableLimit = +prompt("Ending multiper number (e.g., 10, 20, 50...)");
+    
+    resultHTML += "<h2>Table of " + tableNum + "</h2>";
+    for (var i = 1; i <= tableLimit; i++) {
+        resultHTML += tableNum + " x " + i + " = " + (tableNum * i) + "<br>";
+    }
+
+} else {
+    alert("Invalid input! Please refresh and enter 1, 2, or 3.");
+    resultHTML = "Invalid selection. Please refresh the page.";
+}
+
+// Result ko screen par print karna
+display.innerHTML = resultHTML;
+
+
+ </script>
+
+
+</body>
+</html>
